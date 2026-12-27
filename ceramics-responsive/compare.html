@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare Clay Room’s responsive layouts</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px; font: 1rem/1.5 system-ui, sans-serif; color: #1f2937; }
+    fieldset { border: 0; margin: 0 0 12px; padding: 0; }
+    legend { font-weight: 700; margin-bottom: 4px; }
+    label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-right: 12px; }
+    input { accent-color: #31597a; }
+    .viewport { position: relative; overflow: hidden; max-width: 100%; border: 1px solid #d8e2ea; background: #f3f7fa; }
+    iframe { display: block; width: 360px; height: 380px; border: 0; transform-origin: top left; }
+  </style>
+</head>
+<body>
+  <main>
+    <fieldset>
+      <legend>Compare screen widths</legend>
+      <label><input type="radio" name="width" value="360" checked> Phone (360 px)</label>
+      <label><input type="radio" name="width" value="860"> Desktop (860 px)</label>
+    </fieldset>
+    <div class="viewport">
+      <iframe src="handbuilt-mugs.html" title="Responsive Handbuilt mugs workshop page" width="360" height="380"></iframe>
+    </div>
+  </main>
+  <script>
+    const viewport = document.querySelector('.viewport');
+    const preview = viewport.querySelector('iframe');
+    let width = 360;
+    function fitPreview() {
+      const scale = Math.min(1, viewport.clientWidth / width);
+      preview.style.width = width + 'px';
+      preview.style.transform = 'scale(' + scale + ')';
+      viewport.style.height = Math.ceil(380 * scale) + 2 + 'px';
+    }
+    document.querySelector('fieldset').addEventListener('change', (event) => {
+      width = Number(event.target.value);
+      fitPreview();
+    });
+    new ResizeObserver(fitPreview).observe(document.querySelector('main'));
+    fitPreview();
+  </script>
+</body>
+</html>
