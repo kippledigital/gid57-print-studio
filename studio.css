@@ -1,0 +1,148 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #28251e;
+  background: #f6f1e7;
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+header {
+  border-bottom: 1px solid #a59f91;
+}
+
+.header-inner,
+main {
+  max-width: 64rem;
+  margin: auto;
+  padding: 1.2rem;
+}
+
+.header-inner,
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.2rem;
+}
+
+.header-inner {
+  justify-content: space-between;
+}
+
+.wordmark,
+h1,
+h2 {
+  font-family: Georgia, serif;
+  line-height: 1.1;
+}
+
+.wordmark {
+  font-size: 1.55rem;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  font-weight: normal;
+  margin: .35em 0 .25em;
+}
+
+h2 {
+  font-size: 1.45rem;
+  margin-bottom: .25em;
+}
+
+a {
+  color: #25377b;
+  text-underline-offset: .2em;
+}
+
+[aria-current="page"] {
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 3px solid #25377b;
+  outline-offset: .25rem;
+}
+
+.skip {
+  position: absolute;
+  inset: .5rem auto auto .5rem;
+  padding: .5rem;
+  background: #fffaf1;
+  transform: translateY(-160%);
+}
+
+.skip:focus {
+  transform: translateY(0);
+}
+
+.collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.collection article {
+  max-width: 22rem;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.print-detail {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.print-detail img {
+  max-width: 28rem;
+}
+
+@media (min-width: 44rem) {
+  .print-detail {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.save-button {
+  font: inherit;
+  color: #fffaf1;
+  background: #25377b;
+  border: 1px solid #25377b;
+  padding: .45rem .7rem;
+  cursor: pointer;
+}
+
+.save-button[aria-pressed="true"] {
+  color: #25377b;
+  background: transparent;
+}
+
+.save-status {
+  min-height: 1.55em;
+}
+
+.save-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem 1rem;
+}
+
+.undo-button {
+  font: inherit;
+  color: #25377b;
+  background: transparent;
+  border: 1px solid currentColor;
+  padding: .35rem .65rem;
+  cursor: pointer;
+}
