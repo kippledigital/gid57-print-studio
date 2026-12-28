@@ -1,0 +1,172 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: #1f2937;
+  background: #f3f7fa;
+}
+
+header, main {
+  width: min(100% - 2rem, 66rem);
+  margin-inline: auto;
+}
+
+header {
+  padding-block: 1rem;
+  border-bottom: 1px solid #d8e2ea;
+}
+
+header p {
+  margin: 0 0 0.4rem;
+  font-weight: 700;
+}
+
+a {
+  color: #31597a;
+  text-underline-offset: 0.18em;
+}
+
+a:focus-visible {
+  outline: 3px solid #31597a;
+  outline-offset: 4px;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+  padding-block: 1.5rem;
+}
+
+h1, h2, p {
+  margin-block: 0 0.6rem;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.intro p {
+  max-width: 35ch;
+}
+
+.session {
+  padding: 1rem;
+  border: 1px solid #d8e2ea;
+  background: #fff;
+}
+
+.session h2 {
+  font-size: 1.125rem;
+}
+
+.session ul {
+  margin-block: 0 1rem;
+  padding-inline-start: 1.35rem;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  color: #fff;
+  background: #31597a;
+  font-weight: 650;
+}
+
+@media (min-width: 44rem) {
+  main {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+.schedule {
+  display: block;
+}
+
+.workshop-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.workshop-card a {
+  display: inline-block;
+  padding-block: 0.35rem;
+}
+
+.workshop-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 44rem) {
+  .workshop-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.workshop-detail {
+  grid-template-areas:
+    "intro"
+    "session"
+    "photo";
+}
+
+.workshop-detail .intro {
+  grid-area: intro;
+}
+
+.workshop-detail .session {
+  grid-area: session;
+}
+
+.workshop-photo {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 44rem) {
+  .workshop-detail {
+    grid-template-areas:
+      "intro intro"
+      "photo session";
+  }
+}
+
+.party-choice {
+  margin-block: 1rem 0.75rem;
+}
+
+.party-choice label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 650;
+}
+
+.party-choice select {
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #31597a;
+  background: white;
+  color: inherit;
+  font: inherit;
+}
+
+.party-choice select:focus-visible {
+  outline: 3px solid #31597a;
+  outline-offset: 3px;
+}

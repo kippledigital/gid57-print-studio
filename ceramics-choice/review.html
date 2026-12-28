@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review your session | Clay Room</title>
+  <link rel="stylesheet" href="styles.css?v=party-choice">
+</head>
+<body>
+  <header>
+    <p>Clay Room</p>
+    <nav aria-label="Workshop navigation">
+      <a href="index.html">Saturday workshops</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Review your session</h1>
+      <p>Choose how many seats to include in your review.</p>
+    </div>
+    <section class="session" aria-labelledby="session-heading">
+      <h2 id="session-heading">Handbuilt mugs</h2>
+      <p data-workshop-id="handbuilt-mugs">Session details unavailable.</p>
+      <div class="party-choice">
+        <label for="party-size">Party size</label>
+        <select id="party-size">
+          <option value="1">1 person</option>
+          <option value="2" selected>2 people</option>
+        </select>
+      </div>
+      <p id="party-preview" role="status">2 seats in your review.</p>
+      <p>This is a demo. No seats are reserved.</p>
+      <p><a href="workshops/handbuilt-mugs.html">Back to Handbuilt mugs</a></p>
+      <a class="action" href="index.html">Return to Saturday workshops</a>
+    </section>
+  </main>
+  <script src="workshops.js"></script>
+  <script src="render-workshops.js"></script>
+  <script src="review-party.js"></script>
+</body>
+</html>
