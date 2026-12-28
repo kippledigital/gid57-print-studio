@@ -85,3 +85,34 @@ h1 {
     gap: 2rem;
   }
 }
+
+.schedule {
+  display: block;
+}
+
+.workshop-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+
+.workshop-card a {
+  display: inline-block;
+  padding-block: 0.35rem;
+}
+
+.workshop-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 44rem) {
+  .workshop-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
