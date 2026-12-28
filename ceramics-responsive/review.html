@@ -4,14 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Review your session | Clay Room</title>
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
-  <header><p>Clay Room</p></header>
+  <header>
+    <p>Clay Room</p>
+    <nav aria-label="Workshop navigation">
+      <a href="index.html">Saturday workshops</a>
+    </nav>
+  </header>
   <main>
-    <h1>Review your session</h1>
-    <p>Handbuilt mugs · Saturday at 10:00 am · 2 seats</p>
-    <p>You’re viewing a sample session review.</p>
-    <p><a href="handbuilt-mugs.html">Back to Handbuilt mugs</a></p>
+    <div class="intro">
+      <h1>Review your session</h1>
+      <p>Check the workshop and party size you selected.</p>
+    </div>
+    <section class="session" aria-labelledby="session-heading">
+      <h2 id="session-heading">Handbuilt mugs</h2>
+      <ul>
+        <li>Saturday at 10:00 am</li>
+        <li>2 seats</li>
+      </ul>
+      <p>This is a demo. No seats are reserved.</p>
+      <p><a href="handbuilt-mugs.html">Back to Handbuilt mugs</a></p>
+      <a class="action" href="index.html">Return to Saturday workshops</a>
+    </section>
   </main>
 </body>
 </html>
