@@ -116,3 +116,33 @@ h1 {
     align-items: start;
   }
 }
+
+.workshop-detail {
+  grid-template-areas:
+    "intro"
+    "session"
+    "photo";
+}
+
+.workshop-detail .intro {
+  grid-area: intro;
+}
+
+.workshop-detail .session {
+  grid-area: session;
+}
+
+.workshop-photo {
+  grid-area: photo;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 44rem) {
+  .workshop-detail {
+    grid-template-areas:
+      "intro intro"
+      "photo session";
+  }
+}
