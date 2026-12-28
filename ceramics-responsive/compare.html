@@ -34,10 +34,19 @@
       const scale = Math.min(1, viewport.clientWidth / width);
       preview.style.width = width + 'px';
       preview.style.transform = 'scale(' + scale + ')';
-      viewport.style.height = Math.ceil(380 * scale) + 2 + 'px';
+      const content = preview.contentDocument?.body;
+      const height = Math.max(380, Math.ceil(content?.getBoundingClientRect().height ?? 0) + 2);
+      preview.style.height = height + 'px';
+      viewport.style.height = Math.ceil(height * scale) + 2 + 'px';
     }
     document.querySelector('fieldset').addEventListener('change', (event) => {
       width = Number(event.target.value);
+      fitPreview();
+    });
+    const contentObserver = new ResizeObserver(fitPreview);
+    preview.addEventListener('load', () => {
+      contentObserver.disconnect();
+      if (preview.contentDocument?.body) contentObserver.observe(preview.contentDocument.body);
       fitPreview();
     });
     new ResizeObserver(fitPreview).observe(document.querySelector('main'));
